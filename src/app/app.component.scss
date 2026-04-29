@@ -1,0 +1,187 @@
+/* Contenedor Principal con degradado profundo */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1e272e 0%, #000000 100%);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  padding: 40px 20px;
+}
+
+/* Estilo del Buscador */
+.search-box {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 3.5rem;
+    color: #ffcb05;
+    text-shadow: 3px 3px 0px #3d7dca, -1px -1px 0px #3d7dca;
+    margin-bottom: 5px;
+  }
+
+  p {
+    opacity: 0.8;
+    font-weight: 300;
+  }
+}
+
+.input-group {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+
+  input {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    width: 280px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      border-color: #ffcb05;
+      outline: none;
+      box-shadow: 0 0 10px rgba(255, 203, 5, 0.4);
+    }
+  }
+
+  button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #ef5350;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+      background: #d32f2f;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(239, 83, 80, 0.4);
+    }
+  }
+}
+
+/* Tarjeta del Pokémon con efecto Glassmorphism */
+.pokemon-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 30px;
+  width: 350px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    .poke-id {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* AQUÍ CORREGIMOS EL PROBLEMA DE LA IMAGEN NEGRA */
+.image-container {
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)); /* Esto ilumina al Pokemon */
+    image-rendering: auto;
+  }
+}
+
+/* Contenedor de Estadísticas */
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 20px;
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    
+    .value {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+  }
+}
+
+/* Etiquetas de Tipos */
+.types-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+
+  .type-badge {
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: #4b4b4b; /* Color base */
+    
+    /* Colores por tipo para dar diseño */
+    &.grass { background: #78C850; }
+    &.fire { background: #F08030; }
+    &.water { background: #6890F0; }
+    &.bug { background: #A8B820; }
+    &.normal { background: #A8A878; }
+    &.poison { background: #A040A0; }
+    &.electric { background: #F8D030; color: #333; }
+    &.ground { background: #E0C068; }
+    &.fairy { background: #EE99AC; }
+  }
+}
+
+.error-message {
+  margin-top: 20px;
+  color: #ff7675;
+  background: rgba(255, 118, 117, 0.1);
+  padding: 10px 25px;
+  border-radius: 15px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

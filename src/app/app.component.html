@@ -1,3 +1,51 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-content>
+    <div class="main-container">
+      <div class="search-box">
+        <h1>PokéSearch</h1>
+        <p>Ingresa el nombre de un Pokémon para ver sus detalles</p>
+        
+        <div class="input-group">
+          <input 
+            type="text" 
+            [(ngModel)]="searchName" 
+            placeholder="Ej: charizard, lucario..."
+            (keyup.enter)="buscarPokemon()"> 
+          <button (click)="buscarPokemon()">Buscar</button>
+        </div>
+      </div>
+
+      <div *ngIf="error" class="error-message">
+        ¡Ups! No encontramos a ese Pokémon. Revisa el nombre.
+      </div>
+
+      <div *ngIf="pokemonData" class="pokemon-card">
+        <div class="card-header">
+          <span class="poke-id">#{{ pokemonData.id }}</span>
+          <h2>{{ pokemonData.name | titlecase }}</h2>
+        </div>
+
+        <div class="image-container">
+          <img [src]="pokemonData.sprites.front_default" [alt]="pokemonData.name">
+        </div>
+
+        <div class="stats-container">
+          <div class="stat">
+            <span class="label">Peso</span>
+            <span class="value">{{ pokemonData.weight / 10 }} kg</span>
+          </div>
+          <div class="stat">
+            <span class="label">Altura</span>
+            <span class="value">{{ pokemonData.height / 10 }} m</span>
+          </div>
+        </div>
+
+        <div class="types-container">
+          <span *ngFor="let t of pokemonData.types" [class]="'type-badge ' + t.type.name">
+            {{ t.type.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </ion-content>
 </ion-app>
